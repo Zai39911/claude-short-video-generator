@@ -1,6 +1,6 @@
 """shortgen engine: 1080x1920 animated coding Shorts with Kokoro voiceover,
 word-reveal subtitles, soft music and your own brand. Bottom 20% is always kept empty
-(YouTube Shorts / TikTok / Reels UI safe zone).
+(UI safe zone for YouTube Shorts, TikTok, Instagram & Facebook Reels).
 
 Typical use (see docs/API.md and examples/):
     from shortgen import engine as Z

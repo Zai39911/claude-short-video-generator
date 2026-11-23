@@ -1,6 +1,6 @@
-# 🎬 Claude YouTube Shorts Generator
+# 🎬 Claude Short Video Generator
 
-**Turn any coding tip into an animated YouTube Short, TikTok or Reel with AI voiceover, word-by-word captions and background music. Write it in Python, or let Claude write it for you.**
+**Turn any coding tip into an animated short video for YouTube Shorts, TikTok, Instagram Reels and Facebook Reels, with AI voiceover, word-by-word captions and background music. Write it in Python, or let Claude write it for you.**
 
 <p align="center">
   <img src="assets/demo/demo.gif" alt="Demo: a CSS clamp() Short generated with this tool" width="300">
@@ -16,7 +16,7 @@
   <a href="assets/demo/demo.mp4">Full demo video</a>
 </p>
 
-[![CI](https://github.com/Zai39911/claude-youtube-shorts-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/Zai39911/claude-youtube-shorts-generator/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Output](https://img.shields.io/badge/output-1080x1920%20MP4-purple) ![Cost](https://img.shields.io/badge/API%20cost-%240-brightgreen)
+[![CI](https://github.com/Zai39911/claude-short-video-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/Zai39911/claude-short-video-generator/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Output](https://img.shields.io/badge/output-1080x1920%20MP4-purple) ![Cost](https://img.shields.io/badge/API%20cost-%240-brightgreen)
 
 > Created by **[ZaiTech](https://www.youtube.com/channel/UCI0puNx7zbNASkA3In5bjlw)**, a web development studio.
 > **Unofficial community project.** Built for and with [Claude](https://claude.ai). Not affiliated with or endorsed by Anthropic.
@@ -27,7 +27,7 @@
 
 ![Frames from the demo Short](assets/demo/frames.png)
 
-- **Vertical 1080×1920, 30 fps MP4**, ready for YouTube Shorts, TikTok and Instagram Reels.
+- **Vertical 1080×1920, 30 fps MP4**, ready for YouTube Shorts, TikTok, Instagram Reels and Facebook Reels: one video for every platform.
 - **Animated code cards** with syntax colours, typing effect and token highlights, plus browser mockups, chips, checkmarks and progress bars.
 - **AI voiceover** with [Kokoro TTS](https://github.com/thewh1teagle/kokoro-onnx). It runs locally and is free, with no API key.
 - **Word-by-word subtitles**, synced to the voice.
@@ -41,8 +41,8 @@
 **1. Install** (Python 3.10+ and ffmpeg)
 
 ```bash
-git clone https://github.com/Zai39911/claude-youtube-shorts-generator.git
-cd claude-youtube-shorts-generator
+git clone https://github.com/Zai39911/claude-short-video-generator.git
+cd claude-short-video-generator
 pip install -r requirements.txt
 ```
 
@@ -90,8 +90,8 @@ New to Python? Follow these steps exactly.
    Then close PowerShell and open it again so it picks up the new commands.
 3. **Download the project and set it up:**
    ```powershell
-   git clone https://github.com/Zai39911/claude-youtube-shorts-generator.git
-   cd claude-youtube-shorts-generator
+   git clone https://github.com/Zai39911/claude-short-video-generator.git
+   cd claude-short-video-generator
    py -m venv .venv
    .\.venv\Scripts\Activate.ps1
    pip install -r requirements.txt
@@ -195,7 +195,7 @@ assets/fonts/           bundled open-licence fonts (Poppins, Inter, DejaVu Sans 
 
 ## ❓ FAQ
 
-**Does it upload to YouTube or TikTok?** No. It makes the MP4, and you upload it yourself (or with your own automation). That keeps the project free of API keys and platform-policy risk.
+**Does it upload to YouTube, TikTok, Instagram or Facebook?** No. It makes the MP4, and you upload it yourself (or with your own automation). That keeps the project free of API keys and platform-policy risk.
 
 **Do I need a GPU?** No. Kokoro runs on CPU, and a 40-second Short renders in about 1–2 minutes.
 
@@ -212,7 +212,7 @@ Pull requests are welcome: new scene helpers, example topics, voices or bug fixe
 Created and maintained by **ZaiTech** ([@Zai39911](https://github.com/Zai39911)): web development, WordPress, WooCommerce, Shopify, PHP and Laravel.
 
 - 📺 Coding Shorts made with this tool: [ZaiTech on YouTube](https://www.youtube.com/channel/UCI0puNx7zbNASkA3In5bjlw)
-- 💬 Questions or ideas: [open an issue](https://github.com/Zai39911/claude-youtube-shorts-generator/issues)
+- 💬 Questions or ideas: [open an issue](https://github.com/Zai39911/claude-short-video-generator/issues)
 
 ## 📜 License and credits
 

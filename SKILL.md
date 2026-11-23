@@ -1,14 +1,14 @@
 ---
-name: claude-youtube-shorts-generator
-description: Write and render an animated coding Short (YouTube Shorts / TikTok / Reels, 1080x1920) with voiceover and captions using the claude-youtube-shorts-generator repo.
+name: claude-short-video-generator
+description: Write and render an animated coding short video (YouTube Shorts, TikTok, Instagram & Facebook Reels, 1080x1920) with voiceover and captions using the claude-short-video-generator repo.
 ---
 
-# Claude YouTube Shorts Generator — skill
+# Claude Short Video Generator — skill
 
 Use this when the user asks for a short vertical video that explains a coding tip (CSS, HTML, JavaScript, PHP, WordPress, Python, ...).
 
 ## Setup (once)
-1. Clone `https://github.com/Zai39911/claude-youtube-shorts-generator` (or use the copy the user gave you) and `pip install -r requirements.txt`. Make sure `ffmpeg` is on PATH.
+1. Clone `https://github.com/Zai39911/claude-short-video-generator` (or use the copy the user gave you) and `pip install -r requirements.txt`. Make sure `ffmpeg` is on PATH.
 2. If the user has a brand, copy `brand.example.json` to `brand.json` and fill it in. Otherwise the default "DevShorts" brand is used.
 
 ## Make a video

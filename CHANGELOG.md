@@ -3,6 +3,11 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Renamed the project to **Claude Short Video Generator** (`claude-short-video-generator`) to reflect that one video works on YouTube Shorts, TikTok, Instagram Reels and Facebook Reels. Old GitHub links redirect automatically.
+
 ## [1.0.0] - 2026-11-23
 
 ### Added
