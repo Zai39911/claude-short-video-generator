@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  render-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Cache Kokoro voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/shortgen
+          key: kokoro-v1.0-int8
+
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -r requirements.txt
+
+      - name: Syntax check
+        run: python -m compileall -q shortgen examples
+
+      - name: Render preview sheets
+        run: |
+          python examples/_template.py sheet
+          python examples/css_clamp.py sheet
+
+      - name: Render the template video
+        run: python examples/_template.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: |
+            out/**/sheet.png
+            out/my_topic/*.mp4

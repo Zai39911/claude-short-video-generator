@@ -8,13 +8,15 @@
 
 <p align="center">
   <a href="#-quick-start">Quick start</a> ·
+  <a href="#-beginner-setup-windows-step-by-step">Beginner setup</a> ·
+  <a href="#-troubleshooting">Troubleshooting</a> ·
   <a href="#-use-it-with-claude">Use with Claude</a> ·
   <a href="docs/API.md">API</a> ·
   <a href="examples/">Examples</a> ·
   <a href="assets/demo/demo.mp4">Full demo video</a>
 </p>
 
-![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Output](https://img.shields.io/badge/output-1080x1920%20MP4-purple) ![Cost](https://img.shields.io/badge/API%20cost-%240-brightgreen)
+[![CI](https://github.com/Zai39911/claude-youtube-shorts-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/Zai39911/claude-youtube-shorts-generator/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Output](https://img.shields.io/badge/output-1080x1920%20MP4-purple) ![Cost](https://img.shields.io/badge/API%20cost-%240-brightgreen)
 
 > Created by **[ZaiTech](https://www.youtube.com/channel/UCI0puNx7zbNASkA3In5bjlw)**, a web development studio.
 > **Unofficial community project.** Built for and with [Claude](https://claude.ai). Not affiliated with or endorsed by Anthropic.
@@ -74,6 +76,47 @@ cp examples/_template.py examples/my_topic.py
 python examples/my_topic.py sheet
 python examples/my_topic.py
 ```
+
+## 🪟 Beginner setup (Windows, step by step)
+
+New to Python? Follow these steps exactly.
+
+1. **Install Python 3.10 or newer** from [python.org/downloads](https://www.python.org/downloads/). On the first installer screen, tick **"Add python.exe to PATH"**.
+2. **Install ffmpeg and Git.** Open *PowerShell* and run:
+   ```powershell
+   winget install Gyan.FFmpeg
+   winget install Git.Git
+   ```
+   Then close PowerShell and open it again so it picks up the new commands.
+3. **Download the project and set it up:**
+   ```powershell
+   git clone https://github.com/Zai39911/claude-youtube-shorts-generator.git
+   cd claude-youtube-shorts-generator
+   py -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+   If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then try again.
+4. **Make the demo video:**
+   ```powershell
+   py examples\css_clamp.py
+   ```
+   The video is saved in `out\css_clamp\`. The first run takes a few extra minutes to download the voice model.
+
+On **macOS or Linux**, use `python3 -m venv .venv` and `source .venv/bin/activate` instead.
+
+## 🧰 Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `ffmpeg not found` | Install ffmpeg (see above), then **open a new terminal**. Check with `ffmpeg -version`. |
+| `python` is not recognised (Windows) | Use `py` instead of `python`, or reinstall Python with "Add to PATH" ticked. |
+| `Activate.ps1 cannot be loaded` | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once. |
+| Voice model download fails or stops | Delete the `~/.cache/shortgen` folder (`%USERPROFILE%\.cache\shortgen` on Windows) and run again. Behind a proxy? Download the two files listed in `shortgen/engine.py` (`_KOKORO_URLS`) into that folder by hand. |
+| `pip install kokoro-onnx` fails | Upgrade pip (`python -m pip install -U pip`) and use 64-bit Python 3.10–3.12. |
+| Text goes off the screen or overlaps | Run `... sheet` and look at `sheet.png`. The red box is the safe zone. Shorten code lines (≤30 chars at size 40) or use a smaller font. |
+| Voice says a word wrong | Spell it out in the **spoken** text (`"C S S"`, `"jay son"`) and keep the normal spelling in the subtitle text. |
+| Rendering is slow on Windows | That's expected: scenes render one by one. A 40 s Short takes about 2–4 minutes. |
 
 ## 🧠 How a video is written
 
@@ -146,6 +189,7 @@ examples/_template.py   starting point for your own videos
 brand.example.json      branding config
 SKILL.md                Claude skill instructions
 docs/API.md             helper reference
+CHANGELOG.md            release notes
 assets/fonts/           bundled open-licence fonts (Poppins, Inter, DejaVu Sans Mono)
 ```
 
