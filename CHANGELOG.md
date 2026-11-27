@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+### Added
+- `skills/daily-autopost/SKILL.md`: optional daily workflow skill. Claude picks a topic, makes a hook-first Short and schedules it on YouTube Shorts, TikTok and a Facebook Page through Claude in Chrome (no API keys).
+
 ### Changed
 - Renamed the project to **Claude Short Video Generator** (`claude-short-video-generator`) to reflect that one video works on YouTube Shorts, TikTok, Instagram Reels and Facebook Reels. Old GitHub links redirect automatically.
 

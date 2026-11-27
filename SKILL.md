@@ -29,6 +29,6 @@ Use this when the user asks for a short vertical video that explains a coding ti
 7. Give the user the MP4 plus a suggested title (≤70 chars), description, hashtags and tags.
 
 ## Don'ts
-- Don't upload or post anywhere unless the user explicitly asks and a proper tool is available.
+- Don't upload or post anywhere unless the user explicitly asks and a proper tool is available. For daily scheduling on YouTube, TikTok and Facebook, use `skills/daily-autopost/SKILL.md`.
 - Don't use other people's logos, characters, music or footage.
 - Don't put anything in the bottom 20% of the frame.

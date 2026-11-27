@@ -162,7 +162,16 @@ This repo includes a **[`SKILL.md`](SKILL.md)** so Claude can write and render v
 2. Ask, for example: *"Make a Short about the CSS `:has()` selector"* or *"Make a 40-second video on PHP `str_contains()` vs `strpos()`"*.
 3. Claude checks the facts, writes the script and scenes, previews the contact sheet, fixes the layout and renders the MP4.
 
-It works well for daily content: pair it with a scheduled task in Claude to get one new Short a day.
+### 📅 Auto-schedule a Short every day (optional)
+
+**[`skills/daily-autopost/SKILL.md`](skills/daily-autopost/SKILL.md)** adds the full daily workflow on top: Claude picks a fresh topic, makes a hook-first Short, writes the titles and captions, and **schedules** it on **YouTube Shorts, TikTok and your Facebook Page** with [Claude in Chrome](https://claude.com/chrome), in the accounts you're already signed in to. No API keys.
+
+1. Upload both `SKILL.md` files as custom skills in Claude.
+2. Install Claude in Chrome and sign in to YouTube Studio, TikTok Studio and Meta Business Suite in that browser.
+3. Fill in your channel, page, time zone and post time (Claude asks the first time).
+4. Create a scheduled task in Claude, e.g. every morning: *"Make and schedule today's Short."*
+
+It only ever **schedules** posts (never "Publish now") and stops to tell you if a site needs you to sign in.
 
 ## 🎨 `brand.json`
 
@@ -187,7 +196,8 @@ shortgen/engine.py      the engine: drawing helpers, TTS, subtitles, music, rend
 examples/css_clamp.py   full example (the demo video)
 examples/_template.py   starting point for your own videos
 brand.example.json      branding config
-SKILL.md                Claude skill instructions
+SKILL.md                Claude skill: make a video
+skills/daily-autopost/  Claude skill: daily topic + schedule on YouTube, TikTok, Facebook
 docs/API.md             helper reference
 CHANGELOG.md            release notes
 assets/fonts/           bundled open-licence fonts (Poppins, Inter, DejaVu Sans Mono)
@@ -195,7 +205,7 @@ assets/fonts/           bundled open-licence fonts (Poppins, Inter, DejaVu Sans 
 
 ## ❓ FAQ
 
-**Does it upload to YouTube, TikTok, Instagram or Facebook?** No. It makes the MP4, and you upload it yourself (or with your own automation). That keeps the project free of API keys and platform-policy risk.
+**Does it upload to YouTube, TikTok, Instagram or Facebook?** The video engine only makes the MP4. The optional [daily-autopost skill](skills/daily-autopost/SKILL.md) lets Claude schedule it on YouTube, TikTok and a Facebook Page through Claude in Chrome, using your own signed-in browser and no API keys. Instagram isn't covered yet.
 
 **Do I need a GPU?** No. Kokoro runs on CPU, and a 40-second Short renders in about 1–2 minutes.
 
