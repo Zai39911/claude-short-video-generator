@@ -24,7 +24,7 @@ BG1 = (9, 13, 28); BG2 = (20, 14, 44)
 CYAN = (34, 211, 238); VIOLET = (139, 92, 246); RED = (244, 63, 94)
 GREEN = (34, 197, 94); WHITE = (241, 245, 249); MUTED = (148, 163, 184)
 CARD = (15, 23, 42); CARD2 = (30, 41, 59); YELLOW = (250, 204, 21)
-ORANGE = (253, 186, 116); PINK = (244, 114, 182); GREY = (100, 116, 139); LGREEN = (134, 239, 172)
+ORANGE = (253, 186, 116); HOT = (249, 115, 22); PINK = (244, 114, 182); GREY = (100, 116, 139); LGREEN = (134, 239, 172)
 INK = (2, 6, 18)
 
 # ---------- brand config (brand.json next to your script, or SHORTGEN_BRAND=path) ----------
@@ -259,6 +259,61 @@ def cue_subs(fr, t, cues):
 
 SUB_TOP = 1270   # keep scene content above this when a 3-line subtitle shows (4 lines -> 1206)
 
+# ---------- hook card (scene 0: scroll-stopper + thumbnail/cover) ----------
+@lru_cache(None)
+def _hook_bg(accent):
+    """Background with a strong red/orange glow behind the hook text."""
+    glow = Image.new('RGB', (W, H), (0, 0, 0)); d = ImageDraw.Draw(glow)
+    d.ellipse((60, 380, 1020, 1180), fill=accent)
+    d.ellipse((240, 820, 840, 1380), fill=HOT)
+    glow = glow.filter(ImageFilter.GaussianBlur(190))
+    a = np.asarray(BG, 'int16') + (np.asarray(glow, 'int16') * .42).astype('int16')
+    return Image.fromarray(np.clip(a, 0, 255).astype('uint8'))
+
+def warn_icon(d, cx, cy, s, color=YELLOW):
+    """Warning triangle with an exclamation mark."""
+    h = s * .87
+    pts = [(cx, cy - h / 2), (cx + s / 2, cy + h / 2), (cx - s / 2, cy + h / 2)]
+    d.polygon(pts, fill=color, outline=INK, width=8)
+    d.rounded_rectangle((cx - s * .055, cy - h * .2, cx + s * .055, cy + h * .2), radius=int(s * .05), fill=INK)
+    d.ellipse((cx - s * .065, cy + h * .27, cx + s * .065, cy + h * .27 + s * .13), fill=INK)
+
+def cross_icon(d, cx, cy, s, color=RED):
+    """Big round red X."""
+    d.ellipse((cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2), fill=color, outline=INK, width=8)
+    cross(d, cx, cy, s * .42, WHITE, max(8, int(s * .1)))
+
+def hook_scene(t, D, c, tag='STOP!', lines=(), sub=None, icon='warn', accent=RED, size=128, subs=False):
+    """Full-screen hook card for scene 0. Fully visible at t=0 (no fade-in), so it works as the
+    scroll-stopper and as the thumbnail/cover. Use with Z.run(..., hook=True).
+    lines = [[(word_text, color), ...], ...]  1-3 lines, 3-8 words total; colour one word RED and/or YELLOW.
+    tag: 'STOP!' | 'WARNING' | "DON'T DO THIS" | 'NEVER DO THIS'.  icon: 'warn' | 'cross'.
+    accent: RED, ORANGE (rendered as a punchier HOT orange) or YELLOW."""
+    if accent == ORANGE: accent = HOT
+    fr = _hook_bg(accent).copy(); brand_header(fr); d = ImageDraw.Draw(fr)
+    pulse = 1 + .045 * math.sin(t * 2 * math.pi / 1.1)
+    cf = F('pb', int(46 * pulse)); fg = INK if accent == YELLOW else WHITE
+    chip(d, W / 2, 330, tag, cf, fg, accent, padx=int(40 * pulse), pady=int(18 * pulse), outline=INK)
+    n = len(lines); lh = int(size * 1.12)
+    y = 470 + lh * .8 + (3 - n) * lh * .35
+    for line in lines:
+        sz = size; txt = ''.join(w for w, _ in line)
+        while F('pb', sz).getlength(txt) > CW - 20 and sz > 60: sz -= 4
+        f = F('pb', sz); x = W / 2 - f.getlength(txt) / 2
+        for w, col in line:
+            d.text((x, y), w, font=f, fill=col, anchor='ls', stroke_width=max(6, sz // 16), stroke_fill=(0, 0, 0))
+            x += f.getlength(w)
+        y += lh
+    if sub:
+        d.text((W / 2, y + 10), sub, font=F('pb', 52), fill=YELLOW, anchor='ms', stroke_width=5, stroke_fill=(0, 0, 0))
+        y += 80
+    s = int(200 * pulse); cy = max(y + 40 + 200 / 2, 1150)
+    cy = min(cy, SUB_TOP - 95 if subs else 1380)
+    if icon == 'warn': warn_icon(d, W / 2, cy, s, YELLOW)
+    else: cross_icon(d, W / 2, cy, s, RED if accent == YELLOW else accent)
+    if subs: cue_subs(fr, t, c)
+    return fr
+
 # ---------- end card ----------
 def end_scene(t, D, c, line1=None, line2=None, cta=None):
     """Branded end card. Texts default to brand.json values."""
@@ -299,9 +354,10 @@ def setup_tts():
         if not os.path.exists(p) or os.path.getsize(p) < 1_000_000:
             print(f'Downloading {fn} ...'); urllib.request.urlretrieve(url, p + '.part'); os.replace(p + '.part', p)
 
-def make_voice(lines, out_dir, voice=None, speed=None, lead=.45, gap=.30, tail=.7, last_tail=1.6):
+def make_voice(lines, out_dir, voice=None, speed=None, lead=.45, gap=.30, tail=.7, last_tail=1.6, hook=False):
     """lines: [(scene_idx, spoken_text, subtitle_text)]. Spell tricky words phonetically in spoken_text
-    (e.g. 'C S S', 'L C P', 'fetch priority', 'seven point one'). Writes voice.wav + timeline.json."""
+    (e.g. 'C S S', 'L C P', 'fetch priority', 'seven point one'). Writes voice.wav + timeline.json.
+    hook=True: scene 0 is a hook card, so its voice starts almost instantly (0.08 s) with a short tail."""
     voice = voice or BRAND['voice']; speed = speed or BRAND['speed']
     setup_tts()
     import soundfile as sf
@@ -316,12 +372,13 @@ def make_voice(lines, out_dir, voice=None, speed=None, lead=.45, gap=.30, tail=.
     tl, full = [], []
     last = max(scenes)
     for sc in range(last + 1):
-        parts = [np.zeros(int(lead * SR))]; t = lead; cues = []
+        ld = .08 if (hook and sc == 0) else lead
+        parts = [np.zeros(int(ld * SR))]; t = ld; cues = []
         for sub, a in scenes.get(sc, []):
             d = len(a) / SR
             cues.append({'start': round(t, 3), 'end': round(t + d, 3), 'text': sub})
             parts += [a, np.zeros(int(gap * SR))]; t += d + gap
-        tl_ = last_tail if sc == last else tail
+        tl_ = last_tail if sc == last else (.45 if (hook and sc == 0) else tail)
         if not scenes.get(sc): t = 3.0          # silent scene default
         else: t += tl_ - gap
         dur = round(math.ceil(t * FPS) / FPS, 4)
@@ -398,11 +455,13 @@ def bind(fns, timeline, out_dir):
     assert len(fns) == len(timeline), f'{len(fns)} scene functions but {len(timeline)} timeline scenes'
     _FNS, _TL, _OUT = fns, timeline, out_dir
 
-def contact_sheet(fns, timeline, out_dir, picks=None):
+def contact_sheet(fns, timeline, out_dir, picks=None, hook=False):
     """Render key stills (with safe-zone guide) into one sheet.png to LOOK AT before the full render.
-    picks: [(scene_idx, t), ...]; default = 75% through each scene."""
+    picks: [(scene_idx, t), ...]; default = 75% through each scene (with hook=True the first still is the hook at t=0)."""
     bind(fns, timeline, out_dir)
-    picks = picks or [(i, s['dur'] * .75) for i, s in enumerate(timeline)]
+    if not picks:
+        picks = [(i, s['dur'] * .75) for i, s in enumerate(timeline)]
+        if hook: picks[0] = (0, 0.0)
     ims = [render_frame(i, t, guide=True).resize((432, 768)) for i, t in picks]
     sh = Image.new('RGB', (432 * len(ims), 768))
     for k, im in enumerate(ims): sh.paste(im, (k * 432, 0))
@@ -450,15 +509,16 @@ def finalize(out_dir, name, small_copy=True):
     return os.path.join(out_dir, full), os.path.join(out_dir, up)
 
 
-def run(fns, lines, out_dir, name, argv=None):
+def run(fns, lines, out_dir, name, argv=None, hook=False):
     """One-call pipeline used by the examples:
         python my_video.py          -> voice + full render + final MP4
-        python my_video.py sheet    -> voice + contact sheet only (check layout first)"""
+        python my_video.py sheet    -> voice + contact sheet only (check layout first)
+    hook=True when scene 0 is Z.hook_scene (voice starts instantly on the hook)."""
     argv = sys.argv[1:] if argv is None else argv
     os.makedirs(out_dir, exist_ok=True)
-    tl = make_voice(lines, out_dir)
+    tl = make_voice(lines, out_dir, hook=hook)
     if argv[:1] == ['sheet']:
-        p = contact_sheet(fns, tl, out_dir); print(p); return p
+        p = contact_sheet(fns, tl, out_dir, hook=hook); print(p); return p
     render_all(fns, tl, out_dir)
     full, small = finalize(out_dir, name)
     print(full); return full

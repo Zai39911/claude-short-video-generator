@@ -2,7 +2,9 @@
 
 **Turn any coding tip into an animated short video for YouTube Shorts, TikTok, Instagram Reels and Facebook Reels, with AI voiceover, word-by-word captions and background music. Write it in Python, or let Claude write it for you.**
 
-**📅 New: auto-post daily.** With the included [daily-autopost skill](skills/daily-autopost/SKILL.md), Claude makes a new Short every day and **schedules it on YouTube Shorts, TikTok and your Facebook Page** automatically. [How to set it up ↓](#-auto-schedule-a-short-every-day-optional)
+**🤖 Works inside Claude, no coding:** upload two ready-made skill ZIPs and ask for a video. [Install guide](docs/INSTALL-IN-CLAUDE.md)
+
+**📅 New: auto-post daily.** With the included [daily-short-autopost skill](skills/daily-short-autopost/SKILL.md), Claude makes a new Short every day and **schedules it on YouTube Shorts, TikTok and your Facebook Page** automatically. [How to set it up ↓](#-use-it-with-claude-no-coding)
 
 <p align="center">
   <img src="assets/demo/demo.gif" alt="Demo: a CSS clamp() Short generated with this tool" width="300">
@@ -12,7 +14,7 @@
   <a href="#-quick-start">Quick start</a> ·
   <a href="#-beginner-setup-windows-step-by-step">Beginner setup</a> ·
   <a href="#-troubleshooting">Troubleshooting</a> ·
-  <a href="#-use-it-with-claude">Use with Claude</a> ·
+  <a href="#-use-it-with-claude-no-coding">Use with Claude</a> ·
   <a href="docs/API.md">API</a> ·
   <a href="examples/">Examples</a> ·
   <a href="assets/demo/demo.mp4">Full demo video</a>
@@ -155,26 +157,38 @@ Z.run(FNS, LINES, OUT, NAME)
 
 Scene lengths come from the voiceover, so visuals and narration always match. See **[docs/API.md](docs/API.md)** for every helper.
 
-**Recommended structure (35–60 s):** hook (the mistake) → fix (code) → demo/why → extra tip → end card.
+**Recommended structures:**
+- **Hook-first Short (20–40 s):** full-screen hook card (`Z.hook_scene`, visible from frame 0) → problem → fix → bonus → end card that loops back to the hook. See `examples/hook_wp_enqueue.py`.
+- **Classic (35–60 s):** hook (the mistake) → fix (code) → demo/why → extra tip → end card. See `examples/css_clamp.py`.
 
-## 🤖 Use it with Claude
+## 🤖 Use it with Claude (no coding)
 
-This repo includes a **[`SKILL.md`](SKILL.md)** so Claude can write and render videos for you:
+Two ready-made **Claude skills** are included. Upload them once and just ask Claude for videos.
 
-1. Add the skill to Claude. Upload `SKILL.md` as a custom skill, or put the repo where Claude Code can read it.
-2. Ask, for example: *"Make a Short about the CSS `:has()` selector"* or *"Make a 40-second video on PHP `str_contains()` vs `strpos()`"*.
-3. Claude checks the facts, writes the script and scenes, previews the contact sheet, fixes the layout and renders the MP4.
+| Skill | What it does | Download |
+|---|---|---|
+| **claude-short-video-generator** | Makes the video (voiceover, captions, music). The whole engine is inside, so nothing else to install. | [⬇ ZIP](https://github.com/Zai39911/claude-short-video-generator/raw/main/dist/claude-short-video-generator.zip) |
+| **daily-short-autopost** *(optional)* | Makes a new Short **every day** and **schedules** it on YouTube Shorts, TikTok and your Facebook Page. | [⬇ ZIP](https://github.com/Zai39911/claude-short-video-generator/raw/main/dist/daily-short-autopost.zip) |
+
+**Install in 1 minute:**
+1. In Claude, turn on **code execution** (Settings → Capabilities).
+2. Go to **Customize → Skills → + → Create skill → Upload a skill** and upload each ZIP (don't unzip them).
+3. Ask: *"Make a Short about the CSS `:has()` selector."*
+
+Claude checks the facts, writes the script and scenes, previews the layout, renders the MP4 and writes the title, description and hashtags.
+
+👉 **Full guide with step-by-step setup and fixes: [docs/INSTALL-IN-CLAUDE.md](docs/INSTALL-IN-CLAUDE.md)**
 
 ### 📅 Auto-schedule a Short every day (optional)
 
-**[`skills/daily-autopost/SKILL.md`](skills/daily-autopost/SKILL.md)** adds the full daily workflow on top: Claude picks a fresh topic, makes a hook-first Short, writes the titles and captions, and **schedules** it on **YouTube Shorts, TikTok and your Facebook Page** with [Claude in Chrome](https://claude.com/chrome), in the accounts you're already signed in to. No API keys.
+The **[daily-short-autopost](skills/daily-short-autopost/SKILL.md)** skill adds the full daily workflow: Claude picks a fresh topic, makes a **hook-first** Short, writes the titles and captions, and **schedules** it on **YouTube Shorts, TikTok and your Facebook Page** with [Claude in Chrome](https://claude.com/chrome), in the accounts you're already signed in to. No API keys.
 
-1. Upload both `SKILL.md` files as custom skills in Claude.
+1. Upload both skill ZIPs (above).
 2. Install Claude in Chrome and sign in to YouTube Studio, TikTok Studio and Meta Business Suite in that browser.
-3. Fill in your channel, page, time zone and post time (Claude asks the first time).
-4. Create a scheduled task in Claude, e.g. every morning: *"Make and schedule today's Short."*
+3. Say: *"Make and schedule today's Short"* with your channel, page, time zone and post time.
+4. When it works, ask Claude to make it a **scheduled task** that runs every morning.
 
-It only ever **schedules** posts (never "Publish now") and stops to tell you if a site needs you to sign in.
+It only ever **schedules** posts (never "Publish now") and stops to tell you if a site needs you to sign in. Instagram isn't supported yet.
 
 ## 🎨 `brand.json`
 
@@ -199,8 +213,10 @@ shortgen/engine.py      the engine: drawing helpers, TTS, subtitles, music, rend
 examples/css_clamp.py   full example (the demo video)
 examples/_template.py   starting point for your own videos
 brand.example.json      branding config
-SKILL.md                Claude skill: make a video
-skills/daily-autopost/  Claude skill: daily topic + schedule on YouTube, TikTok, Facebook
+SKILL.md                      Claude skill: make a video
+skills/daily-short-autopost/  Claude skill: daily topic + schedule on YouTube, TikTok, Facebook
+dist/*.zip                    ready-to-upload skill ZIPs (built by tools/build_skills.py)
+examples/hook_wp_enqueue.py   hook-first daily Short example
 docs/API.md             helper reference
 CHANGELOG.md            release notes
 assets/fonts/           bundled open-licence fonts (Poppins, Inter, DejaVu Sans Mono)
@@ -208,7 +224,7 @@ assets/fonts/           bundled open-licence fonts (Poppins, Inter, DejaVu Sans 
 
 ## ❓ FAQ
 
-**Does it upload to YouTube, TikTok, Instagram or Facebook?** The video engine only makes the MP4. The optional [daily-autopost skill](skills/daily-autopost/SKILL.md) lets Claude schedule it on YouTube, TikTok and a Facebook Page through Claude in Chrome, using your own signed-in browser and no API keys. Instagram isn't covered yet.
+**Does it upload to YouTube, TikTok, Instagram or Facebook?** The video engine only makes the MP4. The optional [daily-short-autopost skill](skills/daily-short-autopost/SKILL.md) lets Claude schedule it on YouTube, TikTok and a Facebook Page through Claude in Chrome, using your own signed-in browser and no API keys. Instagram isn't covered yet.
 
 **Do I need a GPU?** No. Kokoro runs on CPU, and a 40-second Short renders in about 1–2 minutes.
 

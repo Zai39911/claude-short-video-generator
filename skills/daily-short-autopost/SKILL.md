@@ -1,11 +1,11 @@
 ---
 name: daily-short-autopost
-description: Make one coding Short a day with claude-short-video-generator and schedule it on YouTube Shorts, TikTok and a Facebook Page through Claude in Chrome. Use for daily posting or a scheduled task.
+description: Make one coding Short a day with the claude-short-video-generator skill and schedule it on YouTube Shorts, TikTok and a Facebook Page via Claude in Chrome.
 ---
 
 # Daily Short + auto-schedule — skill
 
-Companion to the main [`SKILL.md`](../../SKILL.md). The main skill **makes** the video; this one picks the day's topic, writes the post copy and **schedules** the video on each platform using **Claude in Chrome** in the user's own browser. No API keys or tokens are used: Claude works in the sites the user is already signed in to.
+Needs the **claude-short-video-generator** skill installed too: it **makes** the video; this one picks the day's topic, writes the post copy and **schedules** the video on each platform using **Claude in Chrome** in the user's own browser. No API keys or tokens are used: Claude works in the sites the user is already signed in to.
 
 Run it by hand ("make and schedule today's Short") or from a **scheduled task in Claude** (e.g. every day at 8:00) to get one new Short a day.
 
@@ -25,13 +25,13 @@ Run it by hand ("make and schedule today's Short") or from a **scheduled task in
 - **Verify every technical claim** against official docs (MDN, php.net, developer.wordpress.org, wordpress.org/news). Exact versions and dates only. Never invent numbers.
 
 ## 2. Make the video
-Follow the main `SKILL.md`, with these daily-format rules:
+Follow the **claude-short-video-generator** skill, using the **hook-first** format (`examples/hook_wp_enqueue.py`, `Z.hook_scene`, `Z.run(..., hook=True)`), with these rules:
 - **Hook first.** Scene 0 is a full-screen hook card that is fully visible at frame 0 (no fade-in): an alert chip (`STOP!`, `WARNING`, `DON'T DO THIS`), 3–8 huge bold words with one word in red or yellow, and a warning icon. It doubles as the thumbnail/cover. One short spoken sentence (< 2.5 s) that matches the words.
 - Then 3–4 scenes: problem → fix (code card) → why / bonus tip → end card. **20–40 s total.**
 - **Loop ending**: the last spoken line leads back into the hook ("…and stop pasting scripts into header.php") so viewers rewatch.
 - Vary the hook tag, accent colour and icon from yesterday's video.
 - Check `sheet.png` (the first still must be readable at thumbnail size), render, then check frame 0 of the MP4: `ffmpeg -i X.mp4 -frames:v 1 f0.png`.
-- Use the `*_upload.mp4` copy (under 3.8 MB) for browser uploads.
+- Use the `*_small.mp4` copy (under 3.8 MB) for browser uploads.
 
 ## 3. Write the copy
 Every title/caption **opens with the same words as the hook card**.

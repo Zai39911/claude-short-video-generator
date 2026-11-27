@@ -29,12 +29,16 @@ jobs:
           pip install -r requirements.txt
 
       - name: Syntax check
-        run: python -m compileall -q shortgen examples
+        run: python -m compileall -q shortgen examples tools
+
+      - name: Skill ZIPs are up to date
+        run: python tools/build_skills.py --check
 
       - name: Render preview sheets
         run: |
           python examples/_template.py sheet
           python examples/css_clamp.py sheet
+          python examples/hook_wp_enqueue.py sheet
 
       - name: Render the template video
         run: python examples/_template.py
