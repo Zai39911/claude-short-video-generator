@@ -58,6 +58,13 @@ def build(name, spec):
     return buf.getvalue()
 
 
+def contents(data):
+    """{name: bytes} of a ZIP, so the check ignores compression differences between machines."""
+    if data is None: return None
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        return {n: z.read(n) for n in z.namelist()}
+
+
 def main():
     check = '--check' in sys.argv
     os.makedirs(DIST, exist_ok=True); stale = []
@@ -65,8 +72,8 @@ def main():
         data = build(name, spec); path = os.path.join(DIST, f'{name}.zip')
         old = open(path, 'rb').read() if os.path.exists(path) else None
         if check:
-            if old != data: stale.append(path)
-        elif old != data:
+            if contents(old) != contents(data): stale.append(path)
+        elif contents(old) != contents(data):
             open(path, 'wb').write(data); print('built', os.path.relpath(path, ROOT), f'{len(data) // 1024} KB')
         else:
             print('up to date', os.path.relpath(path, ROOT))
