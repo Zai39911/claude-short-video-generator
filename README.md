@@ -2,6 +2,8 @@
 
 **Turn any coding tip into an animated short video for YouTube Shorts, TikTok, Instagram Reels and Facebook Reels, with AI voiceover, word-by-word captions and background music. Write it in Python, or let Claude write it for you.**
 
+**📅 New: auto-post daily.** With the included [daily-autopost skill](skills/daily-autopost/SKILL.md), Claude makes a new Short every day and **schedules it on YouTube Shorts, TikTok and your Facebook Page** automatically. [How to set it up ↓](#-auto-schedule-a-short-every-day-optional)
+
 <p align="center">
   <img src="assets/demo/demo.gif" alt="Demo: a CSS clamp() Short generated with this tool" width="300">
 </p>
@@ -34,6 +36,7 @@
 - **Background music**, generated in code, so it's royalty-free.
 - **Mobile safe zone built in**: nothing in the bottom 20% or near the edges, so the platform UI never covers your content.
 - **Your brand**: name, logo letter, colours and end card come from one `brand.json`.
+- **Daily auto-scheduling (optional)**: Claude picks a topic, makes the Short and schedules it on YouTube, TikTok and Facebook every day, with no API keys.
 - **$0 to run**: everything runs on your machine.
 
 ## 🚀 Quick start
